@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom global overrides */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f3f4f6;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #9ca3af;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7280;
+}
+
+.container {
+  @apply mx-auto px-4 py-6;
+}
+
+.navbar {
+  @apply bg-white shadow-md px-6 py-3 flex items-center justify-between;
+}
+
+.sidebar {
+  @apply bg-gray-900 text-blue-400 w-64 h-screen fixed top-0 left-0 overflow-y-auto;
+}
+
+.sidebar a {
+  @apply block px-4 py-2 hover:bg-blue-700 rounded-md transition-colors duration-200;
+}
+
+.card {
+  @apply bg-white shadow-md rounded-lg p-4 hover:shadow-lg transition-shadow duration-300;
+}
+
+.table-advanced {
+  @apply w-full border-collapse text-sm;
+}
+
+.table-advanced th {
+  @apply bg-gray-100 text-gray-700 font-semibold p-3 border-b;
+}
+
+.table-advanced td {
+  @apply p-3 border-b text-gray-600;
+}
+
+.export-button {
+  @apply bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors duration-200;
+}
+
+.loading-state {
+  @apply flex items-center justify-center text-gray-500 py-10;
+}
+
+.empty-state {
+  @apply text-center text-gray-400 py-10 italic;
+}
+
+.role-badge {
+  @apply inline-block px-3 py-1 rounded-full text-xs font-semibold;
+}
+
+.role-admin {
+  @apply bg-red-100 text-red-700;
+}
+
+.role-hr {
+  @apply bg-blue-100 text-blue-700;
+}
+
+.role-manager {
+  @apply bg-green-100 text-green-700;
+}
+
+.role-employee {
+  @apply bg-yellow-100 text-yellow-700;
+}
+
+.chart-container {
+  @apply bg-white p-4 rounded-lg shadow-md;
+}
+
+.filter-panel {
+  @apply bg-gray-50 border border-gray-200 rounded-lg p-4;
+}
+
+.btn-primary {
+  @apply bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition duration-200;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-300 transition duration-200;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    @apply w-56;
+  }
+
+  .navbar {
+    @apply px-4;
+  }
+}

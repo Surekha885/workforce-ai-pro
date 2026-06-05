@@ -1,0 +1,28 @@
+import os
+import pickle
+
+# Get absolute path to the model file
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "..", "ml_models", "attrition_model.pkl")
+
+def load_attrition_model():
+    """Load the attrition prediction model from disk."""
+    with open(MODEL_PATH, "rb") as f:
+        model = pickle.load(f)
+    return model
+
+# Example: predict function
+def predict_attrition(features: list):
+    """
+    Predict attrition risk.
+    :param features: list of feature values for one employee
+    :return: prediction result
+    """
+    model = load_attrition_model()
+    prediction = model.predict([features])
+    probability = model.predict_proba([features])
+    return {
+        "prediction": int(prediction[0]),
+        "risk_percentage": round(probability[0][1] * 100, 2),
+        "confidence_score": round(max(probability[0]) * 100, 2)
+    }
